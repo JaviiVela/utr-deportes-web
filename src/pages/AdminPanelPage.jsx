@@ -221,6 +221,43 @@ const AdminPanelPage = () => {
     }
   };
 
+  const handleRemoveUser = async (targetUser) => {
+    const isSelf = Number(targetUser.id) === Number(currentUser?.id);
+    if (isSelf) return;
+
+    const confirmed = window.confirm(
+      `¿Seguro que deseas dar de baja o eliminar al usuario "${targetUser.nombre}" (${targetUser.email})?`,
+    );
+    if (!confirmed) return;
+
+    setError("");
+    try {
+      setUpdatingUserId(targetUser.id);
+      const { data } = await api.delete(`/api/users/${targetUser.id}`);
+
+      if (data?.user && data.user.activo === false) {
+        setUsers((prev) =>
+          prev.map((u) =>
+            u.id === targetUser.id ? { ...u, activo: false } : u,
+          ),
+        );
+      } else {
+        setUsers((prev) => prev.filter((u) => u.id !== targetUser.id));
+      }
+
+      showFeedback(
+        `Usuario "${targetUser.nombre}" dado de baja correctamente.`,
+      );
+    } catch (err) {
+      setError(
+        err.customMessage ||
+          "No se pudo dar de baja al usuario. Verifica que no tenga préstamos activos.",
+      );
+    } finally {
+      setUpdatingUserId(null);
+    }
+  };
+
   // Filtros locales
   const filteredItems = items.filter((item) => {
     const q = itemSearch.toLowerCase();
@@ -632,8 +669,8 @@ const AdminPanelPage = () => {
               <div>
                 <h2>Usuarios registrados · {filteredUsers.length}</h2>
                 <p className="admin-table-sub">
-                  Busca por Nombre o Matrícula y gestiona los permisos de
-                  acceso.
+                  Busca por Nombre o Matrícula y gestiona los permisos o bajas
+                  en UTR.
                 </p>
               </div>
 
@@ -655,6 +692,7 @@ const AdminPanelPage = () => {
                     <th>Email</th>
                     <th>Estatus</th>
                     <th>Rol</th>
+                    <th>Acciones</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -690,6 +728,18 @@ const AdminPanelPage = () => {
                             <option value="USER">USER</option>
                             <option value="ADMIN">ADMIN</option>
                           </select>
+                        </td>
+                        <td>
+                          <button
+                            type="button"
+                            className="btn-user-danger"
+                            disabled={updatingUserId === u.id || isSelf}
+                            onClick={() => handleRemoveUser(u)}
+                          >
+                            {updatingUserId === u.id
+                              ? "Procesando..."
+                              : "Dar de baja"}
+                          </button>
                         </td>
                       </tr>
                     );

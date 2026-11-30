@@ -283,3 +283,25 @@
     grid-template-columns: 1fr;
   }
 }
+
+.btn-user-danger {
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
+  background-color: var(--red-soft);
+  border: 1px solid #fecaca;
+  color: var(--red-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-user-danger:hover:not(:disabled) {
+  background-color: var(--red-secondary);
+  border-color: var(--red-secondary);
+  color: #ffffff;
+}
+
+.btn-user-danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
