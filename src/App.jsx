@@ -5,6 +5,7 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import InventoryPage from "./pages/InventoryPage";
 import MyLoansPage from "./pages/MyLoansPage";
+import AdminPanelPage from "./pages/AdminPanelPage";
 
 function App() {
   return (
@@ -36,9 +37,7 @@ function App() {
             path="/admin"
             element={
               <ProtectedRoute allowedRoles={["ADMIN"]}>
-                <div style={{ padding: "2rem" }}>
-                  Panel Exclusivo ADMIN (Siguiente bloque)
-                </div>
+                <AdminPanelPage />
               </ProtectedRoute>
             }
           />
