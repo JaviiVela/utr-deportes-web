@@ -18,7 +18,7 @@ function App() {
           <Route
             path="/inventario"
             element={
-              <ProtectedRoute allowedRoles={["USER", "ADMIN"]}>
+              <ProtectedRoute allowedRoles={["USER"]}>
                 <InventoryPage />
               </ProtectedRoute>
             }
@@ -27,7 +27,7 @@ function App() {
           <Route
             path="/mis-prestamos"
             element={
-              <ProtectedRoute allowedRoles={["USER", "ADMIN"]}>
+              <ProtectedRoute allowedRoles={["USER"]}>
                 <MyLoansPage />
               </ProtectedRoute>
             }

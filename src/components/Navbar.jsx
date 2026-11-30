@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "./Navbar.css";
 
@@ -14,51 +14,50 @@ const Navbar = () => {
   return (
     <header className="app-navbar">
       <div className="navbar-left">
-        <NavLink to="/inventario" className="navbar-brand">
+        <Link to={isAdmin ? "/admin" : "/inventario"} className="navbar-brand">
           <div className="navbar-logo">UTR</div>
-          <div className="navbar-title">
-            UTR <span>| Deportes</span>
-          </div>
-        </NavLink>
+          <span className="navbar-title">
+            UTR | <span>Deportes</span>
+          </span>
+        </Link>
 
         <nav className="navbar-links">
-          <NavLink
-            to="/inventario"
-            className={({ isActive }) =>
-              isActive ? "nav-link active" : "nav-link"
-            }
-          >
-            Inventario
-          </NavLink>
-
-          <NavLink
-            to="/mis-prestamos"
-            className={({ isActive }) =>
-              isActive ? "nav-link active" : "nav-link"
-            }
-          >
-            Mis préstamos
-          </NavLink>
-
-          {isAdmin && (
+          {isAdmin ? (
             <NavLink
               to="/admin"
               className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
+                `nav-link ${isActive ? "active" : ""}`
               }
             >
               Panel Coordinación
             </NavLink>
+          ) : (
+            <>
+              <NavLink
+                to="/inventario"
+                className={({ isActive }) =>
+                  `nav-link ${isActive ? "active" : ""}`
+                }
+              >
+                Inventario
+              </NavLink>
+              <NavLink
+                to="/mis-prestamos"
+                className={({ isActive }) =>
+                  `nav-link ${isActive ? "active" : ""}`
+                }
+              >
+                Mis préstamos
+              </NavLink>
+            </>
           )}
         </nav>
       </div>
 
       <div className="navbar-right">
-        <span className="user-role-info">
-          {user?.nombre || "Usuario"} ·{" "}
-          <span className={`role-badge-pill ${isAdmin ? "admin" : ""}`}>
-            Rol activo: {user?.rol || "USER"}
-          </span>
+        <span className="user-role-info">{user?.nombre}</span>
+        <span className={`role-badge-pill ${isAdmin ? "admin" : ""}`}>
+          Rol activo: {user?.rol}
         </span>
         <button type="button" className="btn-logout" onClick={handleLogout}>
           Cerrar sesión
