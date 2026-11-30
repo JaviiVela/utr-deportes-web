@@ -220,23 +220,66 @@ const SportItemIcon = ({ nombre = "", deporte = "" }) => {
   }
 
   // 10. Balón de Fútbol (Default / Fútbol)
+  // 10. Balón de Fútbol (Condición explícita)
+  if (
+    n.includes("fútbol") ||
+    n.includes("futbol") ||
+    d.includes("fútbol") ||
+    d.includes("futbol")
+  ) {
+    return (
+      <svg
+        width="54"
+        height="54"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#0f294a"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="12" cy="12" r="8.5" fill="#ffffff" />
+        <polygon
+          points="12,8.5 15.2,10.8 14,14.5 10,14.5 8.8,10.8"
+          fill="#0f294a"
+        />
+        <path d="M12 8.5V3.8M15.2 10.8l4.5-1.5M14 14.5l2.8 3.8M10 14.5l-2.8 3.8M8.8 10.8L4.3 9.3" />
+      </svg>
+    );
+  }
+
+  // 11. Placeholder por defecto (Silueta neutra para artículos nuevos o de prueba)
   return (
     <svg
       width="54"
       height="54"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#0f294a"
-      strokeWidth="1.9"
+      stroke="#64748b"
+      strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <circle cx="12" cy="12" r="8.5" fill="#ffffff" />
-      <polygon
-        points="12,8.5 15.2,10.8 14,14.5 10,14.5 8.8,10.8"
-        fill="#0f294a"
+      <circle
+        cx="12"
+        cy="12"
+        r="9.5"
+        stroke="#94a3b8"
+        strokeWidth="1.4"
+        strokeDasharray="3 2.5"
+        fill="#f8fafc"
       />
-      <path d="M12 8.5V3.8M15.2 10.8l4.5-1.5M14 14.5l2.8 3.8M10 14.5l-2.8 3.8M8.8 10.8L4.3 9.3" />
+      <rect
+        x="7"
+        y="9.5"
+        width="10"
+        height="6.5"
+        rx="1.5"
+        fill="#e2e8f0"
+        stroke="#64748b"
+      />
+      <path d="M9.5 9.5V8a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 8v1.5" />
+      <path d="M7 12.5h10" stroke="#94a3b8" strokeWidth="1.4" />
     </svg>
   );
 };
